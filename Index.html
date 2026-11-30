@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Proof (ক্যারিয়ার প্রুফ) | Future-Proof Your Career & Business</title>
+    
+    <!-- Google Fonts: Hind Siliguri for Bangla & Plus Jakarta Sans for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+                        bangla: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0F172A',
+                            slate: '#1E293B',
+                            emerald: '#10B981',
+                            emeraldDark: '#059669',
+                            amber: '#F59E0B',
+                            amberDark: '#D97706',
+                            surface: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        .en-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .hero-pattern {
+            background-color: #0F172A;
+            background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px), radial-gradient(rgba(245, 158, 11, 0.08) 1px, #0F172A 1px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <span class="inline-flex items-center gap-2 flex-wrap justify-center">
+            <span class="bg-amber-400 text-slate-900 font-bold px-2 py-0.5 rounded text-xs uppercase tracking-wider en-font">Launch Offer</span>
+            <span>সব টেক ও প্রোডাক্টিভিটি কোর্সে ৩০% ছাড়! কুপন কোড: <strong class="en-font underline">PROOF30</strong></span>
+            <a href="#courses" class="underline font-bold hover:text-amber-200 ml-1">কোর্স দেখুন &rarr;</a>
+        </span>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-navy flex items-center justify-center text-emerald-400 shadow-md group-hover:scale-105 transition-transform relative">
+                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                        <i class="fa-solid fa-check text-[10px] text-amber-400 absolute"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-brand-navy en-font">Career<span class="text-emerald-600">Proof</span></span>
+                            <span class="hidden md:inline-block text-[10px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200">BD</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 font-medium -mt-1 hidden sm:block">Future-Proof Your Career & Business</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-6 text-[15px] font-semibold text-slate-700">
+                    <a href="#home" class="hover:text-emerald-600 transition-colors">হোম</a>
+                    <a href="#courses" class="hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        কোর্সসমূহ <span class="text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full en-font">LMS</span>
+                    </a>
+                    <a href="#digital-store" class="hover:text-emerald-600 transition-colors">ডিজিটাল স্টোর</a>
+                    <a href="#software-erp" class="hover:text-emerald-600 transition-colors flex items-center gap-1">
+                        সফটওয়্যার ও ERP <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                    </a>
+                    <a href="#become-mentor" class="hover:text-emerald-600 transition-colors">মেন্টর হন</a>
+                </nav>
+
+                <!-- Right Side Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Subdomain Client Portal Button -->
+                    <button onclick="openSoftwareDemo('ERP')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-brand-navy border border-slate-300 transition-all en-font" title="Access Cloud ERP/POS Subdomain">
+                        <i class="fa-solid fa-server text-emerald-600"></i>
+                        <span>app.careerproof.com</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button onclick="openCartModal()" class="relative p-2.5 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-600 transition-colors" aria-label="Shopping Cart">
+                        <i class="fa-solid fa-cart-shopping text-base"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-amber-500 text-slate-900 text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow">1</span>
+                    </button>
+
+                    <!-- Student / User Login -->
+                    <button onclick="openLoginModal()" class="px-4 py-2 rounded-lg bg-brand-navy hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5">
+                        <i class="fa-regular fa-user text-emerald-400"></i>
+                        <span>লগইন</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-semibold text-slate-800">হোম (Home)</a>
+            <a href="#courses" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-semibold text-slate-800">কোর্সসমূহ (Courses Academy)</a>
+            <a href="#digital-store" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-semibold text-slate-800">ডিজিটাল স্টোর (Templates & Tools)</a>
+            <a href="#software-erp" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-semibold text-slate-800">সফটওয়্যার ও ERP সলিউশন</a>
+            <a href="#become-mentor" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50 font-semibold text-slate-800">মেন্টর হিসেবে যোগ দিন (Royalty Program)</a>
+            <div class="pt-2 border-t border-slate-100">
+                <button onclick="toggleMobileMenu(); openSoftwareDemo('ERP')" class="w-full py-2.5 px-3 rounded-lg bg-slate-900 text-emerald-400 text-xs font-bold flex items-center justify-center gap-2 en-font">
+                    <i class="fa-solid fa-cloud"></i> Client Portal: app.careerproof.com
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="hero-pattern text-white pt-12 pb-16 sm:pt-20 sm:pb-24 relative overflow-hidden">
+        <!-- Decorative Glow -->
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-emerald-400 text-xs sm:text-sm font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>বাংলাদেশের অন্যতম আধুনিক EdTech & Software ইকোসিস্টেম</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-5">
+                    দক্ষতায় গড়ুন <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">সুরক্ষিত ক্যারিয়ার</span>,<br class="hidden sm:inline">
+                    প্রযুক্তিতে বাড়ান <span class="text-amber-400">ব্যবসার গতি</span>
+                </h1>
+
+                <p class="text-slate-300 text-base sm:text-xl max-w-3xl mx-auto leading-relaxed mb-8">
+                    দেশের সেরা মেন্টরদের প্র্যাকটিক্যাল কোর্স (AI, Civil Engineering, Video Editing, Career Growth), রেডিমেড ডিজিটাল টুলকিট এবং আপনার ব্যবসার জন্য কাস্টম <strong class="text-white en-font">ERP ও POS সফটওয়্যার</strong>—সবকিছু এখন এক প্ল্যাটফর্মে।
+                </p>
+
+                <!-- Primary CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+                    <a href="#courses" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-base sm:text-lg shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>কোর্সগুলো এক্সপ্লোর করুন</span>
+                    </a>
+                    <a href="#software-erp" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-laptop-code text-amber-400"></i>
+                        <span>সফটওয়্যার ও ERP ডেমো দেখুন</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3 Ecosystem Pillar Cards (Quick Jump) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-6xl mx-auto">
+                <!-- Pillar 1 -->
+                <a href="#courses" class="bg-slate-800/80 backdrop-blur border border-slate-700 hover:border-emerald-500/60 rounded-2xl p-6 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full en-font">01. Academy</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">স্কিল ও ক্যারিয়ার কোর্স</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">AI, ক্লাউড ভিডিও এডিটিং, সিভিল ইঞ্জিনিয়ারিং, লিংকডইন ও টাইম ম্যানেজমেন্টের লাইভ ও রেকর্ডেড কোর্স।</p>
+                </a>
+
+                <!-- Pillar 2 -->
+                <a href="#digital-store" class="bg-slate-800/80 backdrop-blur border border-slate-700 hover:border-amber-500/60 rounded-2xl p-6 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full en-font">02. Digital Store</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">ডিজিটাল প্রোডাক্ট ও টুলস</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">ইঞ্জিনিয়ারিং BOQ এক্সেল শিট, AI প্রম্পট প্যাক, প্রোডাক্টিভিটি প্ল্যানার ও প্রফেশনাল ই-বুক কালেকশন।</p>
+                </a>
+
+                <!-- Pillar 3 -->
+                <a href="#software-erp" class="bg-slate-800/80 backdrop-blur border border-slate-700 hover:border-sky-500/60 rounded-2xl p-6 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded-full en-font">03. Tech & ERP</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-sky-400 transition-colors">কাস্টম সফটওয়্যার ও ERP</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">দোকানের POS সফটওয়্যার, কোম্পানি ERP, ওয়েব ও মোবাইল অ্যাপ ডেভেলপমেন্ট এবং ক্লাউড হোস্টিং সেবা।</p>
+                </a>
+            </div>
+
+            <!-- Trust & Speed Metrics Strip -->
+            <div class="mt-12 pt-8 border-t border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-6 text-center max-w-5xl mx-auto">
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white en-font">15+</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">ইন্ডাস্ট্রি-রেডি স্কিল কোর্স</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 en-font">25+</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">অভিজ্ঞ ইন্ডাস্ট্রি মেন্টর</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-amber-400 en-font">99.9%</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">ক্লাউড ERP ও সফটওয়্যার আপটাইম</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">বিকাশ / নগদ</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">ইনস্ট্যান্ট অটো-অ্যাক্সেস পেমেন্ট</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. MULTI-CATEGORY COURSES SECTION (ACADEMY) -->
+    <section id="courses" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider en-font">Career Proof Academy</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-brand-navy mt-1">জনপ্রিয় ক্যারিয়ার ও টেক কোর্সসমূহ</h2>
+                <p class="text-slate-600 mt-2 max-w-2xl">বাস্তব প্রজেক্ট এবং অভিজ্ঞ মেন্টরদের গাইডলাইনে নিজেকে আধুনিক চাকরির বাজার ও ফ্রিল্যান্সিংয়ের জন্য প্রস্তুত করুন।</p>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div id="course-filters" class="flex flex-wrap gap-2">
+                <button onclick="filterCourses('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-brand-navy text-white shadow-sm transition-all">সব কোর্স (All)</button>
+                <button onclick="filterCourses('ai-video', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 transition-all">AI & Cloud Video</button>
+                <button onclick="filterCourses('civil', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 transition-all">Civil & Engineering</button>
+                <button onclick="filterCourses('career', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 transition-all">Career & Productivity</button>
+            </div>
+        </div>
+
+        <!-- Courses Grid (Rendered Dynamically via JS for clean interactivity) -->
+        <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Course cards injected here -->
+        </div>
+    </section>
+
+    <!-- 3. BECOME A MENTOR / INSTRUCTOR ROYALTY PROGRAM -->
+    <section id="become-mentor" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="bg-gradient-to-br from-brand-navy via-slate-900 to-emerald-950 rounded-3xl p-8 sm:p-12 text-white shadow-xl border border-slate-800 relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold uppercase tracking-wider en-font">
+                        <i class="fa-solid fa-handshake"></i> Instructor Royalty Partner Program
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold leading-tight">
+                        আপনি কি নিজের স্কিল শেয়ার করে <span class="text-emerald-400">রয়্যালটি ইনকাম</span> করতে চান?
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        আপনি যদি AI, সফটওয়্যার ডেভেলপমেন্ট, সিভিল ইঞ্জিনিয়ারিং, ভিডিও এডিটিং বা কর্পোরেট সেক্টরে দক্ষ হয়ে থাকেন—তবে <strong class="text-white">Career Proof</strong>-এ মেন্টর হিসেবে যুক্ত হয়ে কোর্স পাবলিশ করুন। মার্কেটিং, টেকনোলজি ও পেমেন্ট গেটওয়ে আমাদের; প্রতিটি সেল থেকে আপনি পাবেন আকর্ষণীয় <strong>রয়্যালটি শেয়ার (Up to 60%)</strong>।
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                            <div class="text-emerald-400 font-bold text-lg en-font">Up to 60%</div>
+                            <div class="text-xs text-slate-300">প্রতি কোর্স সেলে রয়্যালটি আয়</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                            <div class="text-amber-400 font-bold text-lg">Zero Tech Hassle</div>
+                            <div class="text-xs text-slate-300">ভিডিও হোস্টিং ও মার্কেটিং সাপোর্ট</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                            <div class="text-sky-400 font-bold text-lg">Monthly Payout</div>
+                            <div class="text-xs text-slate-300">সরাসরি ব্যাংক বা বিকাশে পেমেন্ট</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 sm:p-7 shadow-2xl">
+                    <h3 class="text-xl font-bold text-brand-navy mb-1">মেন্টর হিসেবে আবেদন করুন</h3>
+                    <p class="text-xs text-slate-500 mb-4">আপনার তথ্য দিন, আমাদের একাডেমিক টিম ২৪ ঘণ্টার মধ্যে যোগাযোগ করবে।</p>
+                    
+                    <form onsubmit="handleMentorSubmit(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">আপনার নাম *</label>
+                            <input type="text" required placeholder="যেমন: ইঞ্জিনিয়ার তানভীর আহমেদ" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর *</label>
+                                <input type="tel" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-emerald-500 en-font">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">দক্ষতার বিষয় *</label>
+                                <select class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-emerald-500 bg-white">
+                                    <option>AI & Cloud Video</option>
+                                    <option>Civil Engineering</option>
+                                    <option>Video Editing & Design</option>
+                                    <option>Software / Programming</option>
+                                    <option>Career & Productivity</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">প্রস্তাবিত কোর্সের টপিক</label>
+                            <input type="text" required placeholder="যেমন: Cloud AI দিয়ে প্রফেশনাল ভিডিও মেকিং" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-brand-navy hover:bg-emerald-600 text-white font-bold text-sm transition-colors shadow-md flex items-center justify-center gap-2">
+                            <span>আবেদন জমা দিন</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. DIGITAL STORE SECTION (TEMPLATES, TOOLKITS & E-BOOKS) -->
+    <section id="digital-store" class="py-16 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-amber-600 font-bold text-sm uppercase tracking-wider en-font">Instant Downloadable Assets</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-brand-navy mt-1">ডিজিটাল প্রোডাক্ট ও প্রোডাক্টিভিটি স্টোর</h2>
+                <p class="text-slate-600 mt-2">আপনার দৈনন্দিন ইঞ্জিনিয়ারিং, কন্টেন্ট ক্রিয়েশন এবং অফিসের কাজকে ১০ গুণ দ্রুত করতে রেডিমেড এক্সেল টুলকিট, AI প্রম্পট ও ই-বুক সংগ্রহ করুন।</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product 1 -->
+                <div class="bg-brand-surface border border-slate-200 rounded-2xl p-5 flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-file-excel"></i>
+                        </div>
+                        <span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded border border-emerald-200 en-font">Excel Toolkit</span>
+                        <h3 class="text-lg font-bold text-brand-navy mt-2 mb-2">Civil Engineering BOQ & Estimation Master Sheet</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">রড, সিমেন্ট, বালি ও কংক্রিট হিসাবের অটোমেটেড এক্সেল ফর্মুলা ও কস্ট এস্টিমেশন টেমপ্লেট।</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 line-through en-font">৳950</span>
+                            <div class="text-lg font-extrabold text-brand-navy en-font">৳490</div>
+                        </div>
+                        <button onclick="addToCart('Civil Engineering BOQ Excel Toolkit', 490, 'Digital Asset')" class="px-3.5 py-2 rounded-lg bg-brand-navy hover:bg-emerald-600 text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> কিনুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-brand-surface border border-slate-200 rounded-2xl p-5 flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <span class="text-[11px] font-bold bg-purple-50 text-purple-700 px-2 py-0.5 rounded border border-purple-200 en-font">AI Prompt Bundle</span>
+                        <h3 class="text-lg font-bold text-brand-navy mt-2 mb-2">300+ Viral AI Video & Content Creation Prompts</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">ChatGPT, Midjourney এবং Cloud AI ভিডিও জেনারেটরের জন্য রেডি-টু-কপি প্রম্পট ও স্ক্রিপ্ট প্যাক।</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 line-through en-font">৳700</span>
+                            <div class="text-lg font-extrabold text-brand-navy en-font">৳350</div>
+                        </div>
+                        <button onclick="addToCart('300+ Viral AI Video Prompts Pack', 350, 'Digital Asset')" class="px-3.5 py-2 rounded-lg bg-brand-navy hover:bg-emerald-600 text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> কিনুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-brand-surface border border-slate-200 rounded-2xl p-5 flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <span class="text-[11px] font-bold bg-amber-50 text-amber-700 px-2 py-0.5 rounded border border-amber-200 en-font">Notion + Excel</span>
+                        <h3 class="text-lg font-bold text-brand-navy mt-2 mb-2">Executive Time & Business Goal Planner</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">চাকরিজীবী ও উদ্যোক্তাদের ডেইলি রুটিন, প্রজেক্ট ট্র্যাকিং এবং হ্যাবিট বিল্ডিং ডিজিটাল ড্যাশবোর্ড।</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 line-through en-font">৳600</span>
+                            <div class="text-lg font-extrabold text-brand-navy en-font">৳299</div>
+                        </div>
+                        <button onclick="addToCart('Executive Time & Goal Planner', 299, 'Digital Asset')" class="px-3.5 py-2 rounded-lg bg-brand-navy hover:bg-emerald-600 text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> কিনুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="bg-brand-surface border border-slate-200 rounded-2xl p-5 flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <span class="text-[11px] font-bold bg-sky-50 text-sky-700 px-2 py-0.5 rounded border border-sky-200 en-font">Career E-Book</span>
+                        <h3 class="text-lg font-bold text-brand-navy mt-2 mb-2">LinkedIn & Corporate CV Mastery Guide (PDF)</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">ATS-ফ্রেন্ডলি সিভি টেমপ্লেট, ইন্টারভিউ প্রশ্নোত্তর এবং লিংকডইন প্রোফাইল অপ্টিমাইজেশন হ্যান্ডবুক।</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 line-through en-font">৳500</span>
+                            <div class="text-lg font-extrabold text-brand-navy en-font">৳250</div>
+                        </div>
+                        <button onclick="addToCart('LinkedIn & CV Mastery E-Book', 250, 'Digital Asset')" class="px-3.5 py-2 rounded-lg bg-brand-navy hover:bg-emerald-600 text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> কিনুন
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SOFTWARE & ERP SOLUTIONS WING (B2B TECH AGENCY) -->
+    <section id="software-erp" class="py-16 sm:py-24 bg-brand-navy text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 text-sky-400 text-xs font-bold uppercase tracking-wider en-font mb-3">
+                        <i class="fa-solid fa-microchip"></i> Career Proof Tech & Software Wing
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold">আপনার ব্যবসার জন্য আধুনিক <span class="text-amber-400">ERP ও POS সফটওয়্যার</span></h2>
+                    <p class="text-slate-300 mt-2 max-w-2xl">আমাদের অভিজ্ঞ সফটওয়্যার ইঞ্জিনিয়ারিং টিম তৈরি করছে সুপার-ফাস্ট ক্লাউড সফটওয়্যার—যা চলবে ডেডিকেটেড সাবডোমেইনে (<code class="text-emerald-400 en-font">app.careerproof.com</code>), কোনো জ্যাম বা বাফারিং ছাড়াই।</p>
+                </div>
+                <button onclick="openSoftwareDemo('ERP')" class="self-start lg:self-end px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm shadow-lg transition-all flex items-center gap-2 en-font">
+                    <i class="fa-solid fa-desktop"></i> Launch Live Cloud Demo
+                </button>
+            </div>
+
+            <!-- 3 Software Solution Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 mb-12">
+                <!-- Software 1: Shop POS -->
+                <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-7 flex flex-col justify-between hover:border-emerald-500/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-cash-register"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full">দোকান ও শোরুম</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Smart Shop & Retail POS Software</h3>
+                        <p class="text-slate-400 text-sm mb-5">সুপারশপ, ফার্মেসি, ইলেকট্রনিক্স বা ফ্যাশন শোরুমের ইনভেন্টরি, বারকোড বিলিং, বাকি-বকেয়া এবং দৈনিক লাভ-ক্ষতির নিখুঁত হিসাব।</p>
+                        <ul class="space-y-2 text-sm text-slate-300 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> ইনস্ট্যান্ট ইনভয়েস ও বারকোড প্রিন্ট</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> স্টক অ্যালার্ট ও সাপ্লায়ার ম্যানেজমেন্ট</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> মোবাইল থেকে লাইভ সেলস রিপোর্ট</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-slate-700">
+                        <button onclick="openSoftwareDemo('POS')" class="w-full py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 border border-emerald-500/40 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i> লাইভ POS ডেমো চালিয়ে দেখুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Software 2: Enterprise & Construction ERP -->
+                <div class="bg-slate-800/70 border border-amber-500/40 rounded-2xl p-7 flex flex-col justify-between relative shadow-xl">
+                    <div class="absolute -top-3 right-6 bg-amber-400 text-slate-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase en-font">Most Popular</div>
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-building-shield"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full">কোম্পানি ও কনস্ট্রাকশন</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Corporate & Construction ERP</h3>
+                        <p class="text-slate-400 text-sm mb-5">ডেভেলপার কোম্পানি, ফ্যাক্টরি ও কর্পোরেট অফিসের জন্য একাউন্টিং, HR-পেরোল, প্রজেক্ট কস্টিং এবং ম্যাটেরিয়াল ট্র্যাকিং সফটওয়্যার।</p>
+                        <ul class="space-y-2 text-sm text-slate-300 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400 text-xs"></i> প্রজেক্ট-ভিত্তিক বাজেট ও সাইট খরচ ট্র্যাকিং</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400 text-xs"></i> এমপ্লয়ি অ্যাটেনডেন্স ও অটো পেরোল</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400 text-xs"></i> মাল্টি-ব্রাঞ্চ রোল-বেজড সিকিউরিটি</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-slate-700">
+                        <button onclick="openSoftwareDemo('ERP')" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i> লাইভ ERP ডেমো চালিয়ে দেখুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Software 3: Custom Web & App -->
+                <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-7 flex flex-col justify-between hover:border-sky-500/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full">কাস্টম ডেভেলপমেন্ট</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Custom Web, SaaS & Mobile App</h3>
+                        <p class="text-slate-400 text-sm mb-5">আপনার ব্যবসার ইউনিক আইডিয়া অনুযায়ী কাস্টম ই-কমার্স, এডটেক প্ল্যাটফর্ম, কিংবা অ্যান্ড্রয়েড/iOS মোবাইল অ্যাপ্লিকেশন ডেভেলপমেন্ট।</p>
+                        <ul class="space-y-2 text-sm text-slate-300 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-xs"></i> আধুনিক React, Laravel ও Cloud আর্কিটেকচার</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-xs"></i> বিকাশ, নগদ ও পেমেন্ট গেটওয়ে ইন্টিগ্রেশন</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-xs"></i> ২৪/৭ ডেডিকেটেড টেকনিক্যাল সাপোর্ট</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-slate-700">
+                        <button onclick="openQuoteModal()" class="w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-400 hover:text-slate-950 border border-sky-500/40 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-signature"></i> কাস্টম কোটেশন চান
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SOCIAL MEDIA & FREE CONTENT HUB -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4">
+            <div>
+                <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider en-font">Learn For Free • @careerproof</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-brand-navy mt-1">আমাদের সোশ্যাল মিডিয়া ও ফ্রি টিউটোরিয়াল হাব</h2>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+                <a href="#social-hub" onclick="showToast('YouTube চ্যানেল @careerproof ভিজিট করছেন!')" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-2 shadow-sm">
+                    <i class="fa-brands fa-youtube text-base"></i> YouTube
+                </a>
+                <a href="#social-hub" onclick="showToast('Facebook পেজ Career Proof ভিজিট করছেন!')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 shadow-sm">
+                    <i class="fa-brands fa-facebook text-base"></i> Facebook
+                </a>
+                <a href="#social-hub" onclick="showToast('TikTok অ্যাকাউন্ট @careerproof ভিজিট করছেন!')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 shadow-sm">
+                    <i class="fa-brands fa-tiktok text-base"></i> TikTok
+                </a>
+                <a href="#social-hub" onclick="showToast('Instagram @careerproof ভিজিট করছেন!')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white text-xs font-bold flex items-center gap-2 shadow-sm">
+                    <i class="fa-brands fa-instagram text-base"></i> Instagram
+                </a>
+            </div>
+        </div>
+
+        <div id="social-hub" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Free Video Card 1 -->
+            <div onclick="showToast('ফ্রি ইউটিউব টিউটোরিয়াল প্লে হচ্ছে...')" class="cursor-pointer bg-white border border-slate-200 rounded-2xl overflow-hidden card-hover group">
+                <div class="h-44 bg-gradient-to-br from-slate-800 to-slate-900 relative flex items-center justify-center p-6 text-center">
+                    <div class="w-14 h-14 rounded-full bg-red-600 text-white flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-play ml-1"></i>
+                    </div>
+                    <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded en-font">YouTube Tutorial</span>
+                    <span class="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-2 py-0.5 rounded en-font">18:45</span>
+                </div>
+                <div class="p-5">
+                    <h4 class="font-bold text-brand-navy group-hover:text-emerald-600 transition-colors">২০২৬ সালে AI ব্যবহার করে কীভাবে নিজের ক্যারিয়ার সুরক্ষিত রাখবেন?</h4>
+                    <p class="text-xs text-slate-500 mt-2">ফ্রি গাইডলাইন • Career Proof Official</p>
+                </div>
+            </div>
+
+            <!-- Free Video Card 2 -->
+            <div onclick="showToast('Facebook & TikTok শর্টস সিরিজ ওপেন হচ্ছে...')" class="cursor-pointer bg-white border border-slate-200 rounded-2xl overflow-hidden card-hover group">
+                <div class="h-44 bg-gradient-to-br from-emerald-900 to-slate-900 relative flex items-center justify-center p-6 text-center">
+                    <div class="w-14 h-14 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span class="absolute top-3 left-3 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded en-font">FB Reels / TikTok</span>
+                    <span class="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-2 py-0.5 rounded en-font">01:30</span>
+                </div>
+                <div class="p-5">
+                    <h4 class="font-bold text-brand-navy group-hover:text-emerald-600 transition-colors">দোকানের হিসাব খাতায় না রেখে কেন ক্লাউড POS সফটওয়্যার ব্যবহার করবেন?</h4>
+                    <p class="text-xs text-slate-500 mt-2">বিজনেস অটোমেশন টিপস • Tech Wing</p>
+                </div>
+            </div>
+
+            <!-- Free Video Card 3 -->
+            <div onclick="showToast('Instagram ও YouTube ক্যারিয়ার টিপস ওপেন হচ্ছে...')" class="cursor-pointer bg-white border border-slate-200 rounded-2xl overflow-hidden card-hover group">
+                <div class="h-44 bg-gradient-to-br from-amber-900 to-slate-900 relative flex items-center justify-center p-6 text-center">
+                    <div class="w-14 h-14 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-play ml-1"></i>
+                    </div>
+                    <span class="absolute top-3 left-3 bg-amber-500 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded en-font">Career Roadmap</span>
+                    <span class="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-2 py-0.5 rounded en-font">12:20</span>
+                </div>
+                <div class="p-5">
+                    <h4 class="font-bold text-brand-navy group-hover:text-emerald-600 transition-colors">ফ্রেশার ইঞ্জিনিয়ার ও চাকরিজীবীদের জন্য LinkedIn প্রোফাইল সাজানোর ৫টি গোপন সূত্র</h4>
+                    <p class="text-xs text-slate-500 mt-2">ক্যারিয়ার ডেভেলপমেন্ট • @careerproof</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <!-- Brand Col -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white en-font">Career<span class="text-emerald-400">Proof</span></span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                        বাংলাদেশের তরুণ প্রজন্ম ও ব্যবসায়ীদের জন্য একটি পূর্ণাঙ্গ EdTech মার্কেটপ্লেস, ডিজিটাল প্রোডাক্ট স্টোর এবং কাস্টম সফটওয়্যার সলিউশন প্ল্যাটফর্ম।
+                    </p>
+                    <div class="text-xs text-slate-500 en-font">
+                        Main Domain: <span class="text-slate-300">careerproof.com</span><br>
+                        Cloud App Portal: <span class="text-emerald-400">app.careerproof.com</span>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">একাডেমি ও কোর্স</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#courses" class="hover:text-emerald-400 transition-colors">AI & Prompt Engineering</a></li>
+                        <li><a href="#courses" class="hover:text-emerald-400 transition-colors">Cloud AI Video Editing</a></li>
+                        <li><a href="#courses" class="hover:text-emerald-400 transition-colors">Civil Engineering Mastery</a></li>
+                        <li><a href="#courses" class="hover:text-emerald-400 transition-colors">Time Management & LinkedIn</a></li>
+                        <li><a href="#become-mentor" class="text-amber-400 hover:underline font-semibold">মেন্টর হিসেবে যোগ দিন (Royalty)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Software & Store -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">সফটওয়্যার ও ডিজিটাল স্টোর</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#software-erp" class="hover:text-emerald-400 transition-colors">দোকানের POS সফটওয়্যার</a></li>
+                        <li><a href="#software-erp" class="hover:text-emerald-400 transition-colors">কোম্পানি ও কনস্ট্রাকশন ERP</a></li>
+                        <li><a href="#digital-store" class="hover:text-emerald-400 transition-colors">ইঞ্জিনিয়ারিং BOQ এক্সেল শিট</a></li>
+                        <li><a href="#digital-store" class="hover:text-emerald-400 transition-colors">AI প্রম্পট ও প্রোডাক্টিভিটি টুলস</a></li>
+                        <li><button onclick="openSoftwareDemo('ERP')" class="text-sky-400 hover:underline en-font">Client Login (app.careerproof.com)</button></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Payment -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">যোগাযোগ ও পেমেন্ট মাধ্যম</h4>
+                    <ul class="space-y-2.5 text-sm mb-5">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-emerald-400 mt-1"></i>
+                            <span>ঢাকা, বাংলাদেশ (অনলাইন ও কর্পোরেট সাপোর্ট)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5 en-font">
+                            <i class="fa-solid fa-envelope text-emerald-400"></i>
+                            <span>support@careerproof.com</span>
+                        </li>
+                        <li class="flex items-center gap-2.5 en-font">
+                            <i class="fa-solid fa-phone text-emerald-400"></i>
+                            <span>+880 1700-000000 (10 AM - 8 PM)</span>
+                        </li>
+                    </ul>
+                    <!-- Payment Badges -->
+                    <div class="flex flex-wrap gap-1.5 text-[11px] font-bold en-font">
+                        <span class="px-2.5 py-1 rounded bg-pink-600 text-white">bKash</span>
+                        <span class="px-2.5 py-1 rounded bg-orange-600 text-white">Nagad</span>
+                        <span class="px-2.5 py-1 rounded bg-purple-700 text-white">Rocket</span>
+                        <span class="px-2.5 py-1 rounded bg-blue-600 text-white">SSLCommerz</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700">VISA / MC</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p class="en-font">&copy; 2026 Career Proof (ক্যারিয়ার প্রুফ). All Rights Reserved.</p>
+                <div class="flex gap-5">
+                    <a href="#home" class="hover:text-slate-300">Privacy Policy</a>
+                    <a href="#home" class="hover:text-slate-300">Terms & Conditions</a>
+                    <a href="#home" class="hover:text-slate-300">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= INTERACTIVE MODALS ================= -->
+
+    <!-- MODAL 1: Course Syllabus Preview Modal -->
+    <div id="syllabus-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="p-6 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+                <div>
+                    <span id="modal-course-cat" class="text-xs font-bold text-emerald-600 uppercase en-font">Category</span>
+                    <h3 id="modal-course-title" class="text-xl font-bold text-brand-navy">Course Title</h3>
+                </div>
+                <button onclick="closeModal('syllabus-modal')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-5">
+                <div class="flex flex-wrap gap-4 text-xs font-semibold text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <span><i class="fa-solid fa-user-tie text-emerald-600 mr-1"></i> মেন্টর: <strong id="modal-course-mentor">Mentor</strong></span>
+                    <span><i class="fa-solid fa-video text-amber-500 mr-1"></i> লেসন: <strong id="modal-course-lessons">24টি</strong></span>
+                    <span><i class="fa-solid fa-certificate text-sky-600 mr-1"></i> ভেরিফায়েড সার্টিফিকেট</span>
+                </div>
+                <div>
+                    <h4 class="font-bold text-brand-navy mb-3">কোর্স মডিউল ও সিলেবাস (Curriculum):</h4>
+                    <div id="modal-course-modules" class="space-y-2.5">
+                        <!-- Modules injected via JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="p-5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                <div>
+                    <span class="text-xs text-slate-500">কোর্স ফি:</span>
+                    <div id="modal-course-price" class="text-2xl font-extrabold text-brand-navy en-font">৳1,500</div>
+                </div>
+                <button id="modal-enroll-btn" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all">
+                    এখনই এনরোল করুন &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Interactive Cloud Software Demo (app.careerproof.com Simulation) -->
+    <div id="software-demo-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-slate-900 text-white rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-700">
+            <!-- Simulated Browser Top Bar -->
+            <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-3 sticky top-0 z-10">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                </div>
+                <div class="flex-1 max-w-md bg-slate-900 border border-slate-700 rounded-lg px-3 py-1 text-xs text-emerald-400 font-mono flex items-center justify-between">
+                    <span><i class="fa-solid fa-lock text-emerald-500 mr-1.5"></i>https://app.careerproof.com/dashboard</span>
+                    <span class="text-[10px] bg-emerald-500/20 px-1.5 py-0.5 rounded">LIVE CLOUD</span>
+                </div>
+                <button onclick="closeModal('software-demo-modal')" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Interactive Subdomain Dashboard Content -->
+            <div class="p-5 sm:p-7">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold flex items-center gap-2">
+                            <span class="text-emerald-400">CareerProof Cloud</span> — <span id="demo-mode-title">Corporate ERP Dashboard</span>
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-0.5">সাবডোমেইন আর্কিটেকচার প্রিভিউ: আপনার ক্লায়েন্টরা কোনো জ্যাম ছাড়াই সরাসরি এই ড্যাশবোর্ডে কাজ করবে।</p>
+                    </div>
+                    <div class="flex gap-2 en-font text-xs">
+                        <button onclick="switchDemoTab('ERP')" id="tab-erp" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold">ERP Mode</button>
+                        <button onclick="switchDemoTab('POS')" id="tab-pos" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-semibold">Shop POS Mode</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Demo Body -->
+                <div id="demo-dashboard-body" class="mt-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Cart & bKash/Nagad Checkout Simulation -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-5 bg-brand-navy text-white flex items-center justify-between">
+                <h3 class="font-bold text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-emerald-400"></i> আপনার কার্ট ও ইনস্ট্যান্ট চেকআউট
+                </h3>
+                <button onclick="closeModal('cart-modal')" class="text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5">
+                <div id="cart-items-list" class="space-y-3 max-h-60 overflow-y-auto mb-4">
+                    <!-- Cart items rendered here -->
+                </div>
+
+                <div class="border-t border-slate-200 pt-4 space-y-3">
+                    <div class="flex justify-between text-base font-bold text-brand-navy">
+                        <span>সর্বমোট পেমেন্ট (Total):</span>
+                        <span id="cart-total-amount" class="en-font text-emerald-600 text-xl">৳0</span>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <p class="text-xs font-bold text-slate-700 mb-2">পেমেন্ট মেথড সিলেক্ট করুন (Auto-Access):</p>
+                        <div class="grid grid-cols-3 gap-2 text-xs font-bold en-font">
+                            <label class="cursor-pointer border-2 border-pink-500 bg-pink-50 text-pink-700 rounded-lg p-2 text-center">
+                                <input type="radio" name="paymethod" checked class="hidden"> bKash
+                            </label>
+                            <label class="cursor-pointer border border-slate-300 bg-white text-orange-600 rounded-lg p-2 text-center hover:border-orange-500">
+                                <input type="radio" name="paymethod" class="hidden"> Nagad
+                            </label>
+                            <label class="cursor-pointer border border-slate-300 bg-white text-blue-700 rounded-lg p-2 text-center hover:border-blue-500">
+                                <input type="radio" name="paymethod" class="hidden"> Card / Bank
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="completeCheckout()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock"></i> পেমেন্ট সম্পন্ন করুন ও অ্যাক্সেস নিন
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Student / Client Login Modal -->
+    <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeModal('login-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-5">
+                <div class="w-12 h-12 rounded-xl bg-brand-navy text-emerald-400 flex items-center justify-center text-xl mx-auto mb-2">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-xl font-bold text-brand-navy">Career Proof অ্যাকাউন্ট লগইন</h3>
+                <p class="text-xs text-slate-500">স্টুডেন্ট ড্যাশবোর্ড বা মেন্টর প্যানেলে প্রবেশ করুন</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ইমেইল বা মোবাইল নম্বর</label>
+                    <input type="text" required placeholder="student@careerproof.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">পাসওয়ার্ড</label>
+                    <input type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-navy hover:bg-emerald-600 text-white font-bold text-sm transition-colors">
+                    লগইন করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 5: Custom Software Quote Modal -->
+    <div id="quote-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeModal('quote-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-bold text-brand-navy mb-1">কাস্টম সফটওয়্যার / ERP কোটেশন</h3>
+            <p class="text-xs text-slate-500 mb-4">আপনার ব্যবসার ধরন জানান, আমাদের ইঞ্জিনিয়ারিং টিম ফ্রি কনসালটেশন দেবে।</p>
+            <form onsubmit="handleQuoteSubmit(event)" class="space-y-3.5">
+                <input type="text" required placeholder="আপনার নাম / প্রতিষ্ঠানের নাম" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
+                <input type="tel" required placeholder="মোবাইল নম্বর (WhatsApp)" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm en-font">
+                <select class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                    <option>দোকান / শোরুম POS সফটওয়্যার</option>
+                    <option>কোম্পানি / কনস্ট্রাকশন ERP</option>
+                    <option>কাস্টম ওয়েবসাইট / ই-কমার্স</option>
+                    <option>মোবাইল অ্যাপ (Android / iOS)</option>
+                </select>
+                <textarea rows="3" placeholder="আপনার রিকোয়ারমেন্ট সংক্ষেপে লিখুন..." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
+                    কোটেশন রিকোয়েস্ট পাঠান
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-brand-navy text-white px-5 py-3.5 rounded-xl shadow-2xl border border-emerald-500/40 flex items-center gap-3 text-sm font-medium max-w-sm">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <!-- ================= JAVASCRIPT INTERACTIVITY ================= -->
+    <script>
+        // 1. Course Database (Reflecting all user-requested categories)
+        const coursesData = [
+            {
+                id: 1,
+                category: 'ai-video',
+                categoryLabel: 'AI & Cloud Video',
+                badgeColor: 'bg-purple-100 text-purple-700',
+                gradient: 'from-indigo-900 via-purple-900 to-slate-900',
+                icon: 'fa-robot',
+                title: 'AI & Prompt Engineering Mastery for Professionals',
+                mentor: 'রাকিবুল হাসান (AI Specialist)',
+                lessons: '28টি প্র্যাকটিক্যাল লেসন',
+                rating: '4.9',
+                students: '420+',
+                price: 1490,
+                oldPrice: 2500,
+                modules: [
+                    'মডিউল ১: ChatGPT, Claude এবং Gemini প্রফেশনাল ওয়ার্কফ্লো',
+                    'মডিউল ২: অফিস অটোমেশন, রিপোর্ট ও প্রেজেন্টেশন তৈরিতে AI',
+                    'মডিউল ৩: মিডজার্নি ও ইমেজ জেনারেশন মাস্টারি',
+                    'মডিউল ৪: ফ্রিল্যান্সিং ও লোকাল মার্কেটে AI সার্ভিস সেলিং'
+                ]
+            },
+            {
+                id: 2,
+                category: 'ai-video',
+                categoryLabel: 'AI & Cloud Video',
+                badgeColor: 'bg-pink-100 text-pink-700',
+                gradient: 'from-rose-900 via-slate-900 to-indigo-950',
+                icon: 'fa-cloud-bolt',
+                title: 'Cloud-Based AI Video Editing & Content Bootcamp',
+                mentor: 'সাদমান সাকিব (Creative Director)',
+                lessons: '32টি লাইভ ও রেকর্ডেড ক্লাস',
+                rating: '4.9',
+                students: '580+',
+                price: 1790,
+                oldPrice: 3000,
+                modules: [
+                    'মডিউল ১: ক্লাউড টুলস (Runway, HeyGen, CapCut Cloud) পরিচিতি',
+                    'মডিউল ২: স্ক্রিপ্ট থেকে অটোমেটেড AI ভয়েসওভার ও অ্যাভাটার ভিডিও',
+                    'মডিউল ৩: হাই-রিটেনশন ইউটিউব ও ফেসবুক রিলস এডিটিং',
+                    'মডিউল ৪: ক্লায়েন্ট প্রজেক্ট ও মনিটাইজেশন স্ট্র্যাটেজি'
+                ]
+            },
+            {
+                id: 3,
+                category: 'civil',
+                categoryLabel: 'Civil & Engineering',
+                badgeColor: 'bg-emerald-100 text-emerald-700',
+                gradient: 'from-emerald-900 via-teal-900 to-slate-900',
+                icon: 'fa-helmet-safety',
+                title: 'Civil Engineering Project Management: Site to Executive',
+                mentor: 'ইঞ্জিনিয়ার মাহফুজুর রহমান (Sr. Project Engineer)',
+                lessons: '36টি ইন্ডাস্ট্রি লেসন',
+                rating: '5.0',
+                students: '310+',
+                price: 2200,
+                oldPrice: 3500,
+                modules: [
+                    'মডিউল ১: কনস্ট্রাকশন সাইট ম্যানেজমেন্ট ও কোয়ালিটি কন্ট্রোল (QA/QC)',
+                    'মডিউল ২: প্র্যাকটিক্যাল BOQ, এস্টিমেশন ও বিলিং প্রসেস',
+                    'মডিউল ৩: MS Project ও Excel দিয়ে প্রজেক্ট শিডিউলিং',
+                    'মডিউল ৪: কন্ট্রাক্টর হ্যান্ডলিং ও কর্পোরেট ক্যারিয়ার গ্রোথ'
+                ]
+            },
+            {
+                id: 4,
+                category: 'career',
+                categoryLabel: 'Career & Productivity',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                gradient: 'from-amber-900 via-slate-900 to-slate-950',
+                icon: 'fa-stopwatch',
+                title: 'Time Management & Productivity Blueprint for Professionals',
+                mentor: 'Career Proof Core Team',
+                lessons: '20টি অ্যাকশনেবল লেসন',
+                rating: '4.8',
+                students: '650+',
+                price: 990,
+                oldPrice: 1800,
+                modules: [
+                    'মডিউল ১: কর্মজীবী ও উদ্যোক্তাদের সময় নষ্টের মূল কারণ ও সমাধান',
+                    'মডিউল ২: ডিপ ওয়ার্ক (Deep Work) ও প্রায়োরিটি ম্যাট্রিক্স সিস্টেম',
+                    'মডিউল ৩: চাকরির পাশাপাশি নিজের সাইড-বিজনেস দাঁড় করানোর রুটিন',
+                    'মডিউল ৪: ডিজিটাল প্ল্যানার দিয়ে ৯০ দিনের গোল ট্র্যাকিং'
+                ]
+            },
+            {
+                id: 5,
+                category: 'career',
+                categoryLabel: 'Career & Productivity',
+                badgeColor: 'bg-sky-100 text-sky-700',
+                gradient: 'from-sky-900 via-blue-950 to-slate-900',
+                icon: 'fa-brands fa-linkedin',
+                title: 'LinkedIn Career Branding & Global Job Hunting',
+                mentor: 'নুসরাত জাহান (HR & Talent Consultant)',
+                lessons: '18টি প্র্যাকটিক্যাল সেশন',
+                rating: '4.9',
+                students: '490+',
+                price: 1190,
+                oldPrice: 2000,
+                modules: [
+                    'মডিউল ১: রিক্রুটারদের চোখে পড়ার মতো LinkedIn প্রোফাইল অপ্টিমাইজেশন',
+                    'মডিউল ২: নেটওয়ার্কিং ও ডিরেক্ট হেডহান্টারদের মেসেজ করার কৌশল',
+                    'মডিউল ৩: পার্সোনাল ব্র্যান্ডিং ও কন্টেন্ট স্ট্র্যাটেজি',
+                    'মডিউল ৪: দেশি ও রিমোট গ্লোবাল জব ইন্টারভিউ প্রস্তুতি'
+                ]
+            },
+            {
+                id: 6,
+                category: 'ai-video',
+                categoryLabel: 'Video Editing & Media',
+                badgeColor: 'bg-orange-100 text-orange-700',
+                gradient: 'from-orange-900 via-slate-900 to-zinc-950',
+                icon: 'fa-film',
+                title: 'Modern Video Editing & Storytelling Mastery (Premiere & CapCut)',
+                mentor: 'তানভীর ইসলাম (Senior Video Editor)',
+                lessons: '30টি প্রজেক্ট-বেজড ক্লাস',
+                rating: '4.8',
+                students: '390+',
+                price: 1590,
+                oldPrice: 2600,
+                modules: [
+                    'মডিউল ১: ভিডিও এডিটিং বেসিক, কালার গ্রেডিং ও সাউন্ড ডিজাইন',
+                    'মডিউল ২: ইউটিউব ডকুমেন্টারি ও এডুকেশনাল ভিডিও স্টোরিটেলিং',
+                    'মডিউল ৩: মোশন গ্রাফিক্স ও টেক্সট অ্যানিমেশন',
+                    'মডিউল ৪: পোর্টফোলিও তৈরি ও এজেন্সি বা ফ্রিল্যান্স ক্লায়েন্ট হান্টিং'
+                ]
+            }
+        ];
+
+        // 2. Shopping Cart State
+        let cart = [
+            { name: 'AI & Prompt Engineering Mastery', price: 1490, type: 'Course' }
+        ];
+
+        // Render Courses Grid
+        function renderCourses(filter = 'all') {
+            const grid = document.getElementById('courses-grid');
+            const filtered = filter === 'all' ? coursesData : coursesData.filter(c => c.category === filter);
+
+            grid.innerHTML = filtered.map(course => `
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between card-hover">
+                    <div>
+                        <!-- Thumbnail Graphic -->
+                        <div class="h-44 bg-gradient-to-br ${course.gradient} p-6 relative flex flex-col justify-between text-white">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm en-font">${course.categoryLabel}</span>
+                                <span class="text-xs font-bold text-amber-300 flex items-center gap-1 en-font">
+                                    <i class="fa-solid fa-star"></i> ${course.rating} (${course.students})
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl text-emerald-300">
+                                    <i class="fa-solid ${course.icon}"></i>
+                                </div>
+                                <div class="text-xs text-slate-300 font-medium">${course.lessons}</div>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-brand-navy leading-snug mb-2 line-clamp-2">${course.title}</h3>
+                            <p class="text-xs text-slate-500 flex items-center gap-1.5 mb-4">
+                                <i class="fa-solid fa-chalkboard-user text-emerald-600"></i>
+                                <span>${course.mentor}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <span class="text-xs text-slate-400 line-through en-font">৳${course.oldPrice.toLocaleString()}</span>
+                                <div class="text-xl font-extrabold text-brand-navy en-font">৳${course.price.toLocaleString()}</div>
+                            </div>
+                            <button onclick="openSyllabus(${course.id})" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-2 rounded-lg transition-colors">
+                                সিলেবাস দেখুন
+                            </button>
+                        </div>
+                        <button onclick="addToCart('${course.title}', ${course.price}, 'Course')" class="w-full py-2.5 rounded-xl bg-brand-navy hover:bg-emerald-600 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> কোর্সে এনরোল করুন
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Courses Handler
+        function filterCourses(category, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-navy', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+            btnElement.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            btnElement.classList.add('bg-brand-navy', 'text-white');
+            renderCourses(category);
+        }
+
+        // Open Course Syllabus Modal
+        function openSyllabus(courseId) {
+            const course = coursesData.find(c => c.id === courseId);
+            if (!course) return;
+
+            document.getElementById('modal-course-cat').textContent = course.categoryLabel;
+            document.getElementById('modal-course-title').textContent = course.title;
+            document.getElementById('modal-course-mentor').textContent = course.mentor;
+            document.getElementById('modal-course-lessons').textContent = course.lessons;
+            document.getElementById('modal-course-price').textContent = `৳${course.price.toLocaleString()}`;
+
+            const modulesHtml = course.modules.map(m => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 flex items-center justify-between">
+                    <span>${m}</span>
+                    <i class="fa-solid fa-circle-play text-emerald-600"></i>
+                </div>
+            `).join('');
+            document.getElementById('modal-course-modules').innerHTML = modulesHtml;
+
+            const enrollBtn = document.getElementById('modal-enroll-btn');
+            enrollBtn.onclick = () => {
+                closeModal('syllabus-modal');
+                addToCart(course.title, course.price, 'Course');
+                openCartModal();
+            };
+
+            document.getElementById('syllabus-modal').classList.remove('hidden');
+        }
+
+        // Cart Functions
+        function updateCartBadge() {
+            document.getElementById('cart-badge').textContent = cart.length;
+        }
+
+        function addToCart(name, price, type) {
+            cart.push({ name, price, type });
+            updateCartBadge();
+            showToast(`"${name}" কার্টে যোগ করা হয়েছে!`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        function renderCartItems() {
+            const list = document.getElementById('cart-items-list');
+            const totalEl = document.getElementById('cart-total-amount');
+
+            if (cart.length === 0) {
+                list.innerHTML = `<p class="text-center text-sm text-slate-500 py-6">আপনার কার্ট বর্তমানে খালি। কোর্স বা ডিজিটাল প্রোডাক্ট যোগ করুন।</p>`;
+                totalEl.textContent = '৳0';
+                return;
+            }
+
+            let total = 0;
+            list.innerHTML = cart.map((item, idx) => {
+                total += item.price;
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="pr-3">
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 en-font">${item.type}</span>
+                            <div class="text-sm font-bold text-brand-navy mt-1">${item.name}</div>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="font-extrabold text-brand-navy en-font">৳${item.price.toLocaleString()}</span>
+                            <button onclick="removeFromCart(${idx})" class="text-red-500 hover:text-red-700 text-xs">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = `৳${total.toLocaleString()}`;
+        }
+
+        function openCartModal() {
+            renderCartItems();
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+
+        function completeCheckout() {
+            if (cart.length === 0) {
+                showToast('অনুগ্রহ করে প্রথমে একটি কোর্স বা প্রোডাক্ট কার্টে যোগ করুন।');
+                return;
+            }
+            cart = [];
+            updateCartBadge();
+            closeModal('cart-modal');
+            showToast('পেমেন্ট সফল হয়েছে! আপনার ড্যাশবোর্ডে অ্যাক্সেস চালু হয়ে গেছে।');
+        }
+
+        // Software Live Demo Subdomain Simulator (app.careerproof.com)
+        function openSoftwareDemo(mode = 'ERP') {
+            document.getElementById('software-demo-modal').classList.remove('hidden');
+            switchDemoTab(mode);
+        }
+
+        function switchDemoTab(mode) {
+            const titleEl = document.getElementById('demo-mode-title');
+            const bodyEl = document.getElementById('demo-dashboard-body');
+            const tabErp = document.getElementById('tab-erp');
+            const tabPos = document.getElementById('tab-pos');
+
+            if (mode === 'ERP') {
+                titleEl.textContent = 'Corporate & Construction ERP Dashboard';
+                tabErp.className = 'px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold';
+                tabPos.className = 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-semibold';
+
+                bodyEl.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 en-font">
+                        <div class="bg-slate-800/80 border border-slate-700 p-4 rounded-xl">
+                            <div class="text-xs text-slate-400">Active Construction Projects</div>
+                            <div class="text-2xl font-extrabold text-emerald-400 mt-1">12 Sites</div>
+                            <div class="text-[11px] text-emerald-300 mt-1">All on schedule</div>
+                        </div>
+                        <div class="bg-slate-800/80 border border-slate-700 p-4 rounded-xl">
+                            <div class="text-xs text-slate-400">Monthly Expense & BOQ</div>
+                            <div class="text-2xl font-extrabold text-amber-400 mt-1">৳48,50,000</div>
+                            <div class="text-[11px] text-slate-400 mt-1">98.2% Budget Accuracy</div>
+                        </div>
+                        <div class="bg-slate-800/80 border border-slate-700 p-4 rounded-xl">
+                            <div class="text-xs text-slate-400">Active Staff & Engineers</div>
+                            <div class="text-2xl font-extrabold text-sky-400 mt-1">84 Employees</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Biometric Synced</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/60 border border-slate-700 rounded-xl overflow-hidden">
+                        <div class="px-4 py-3 bg-slate-800 text-xs font-bold text-slate-300 flex justify-between">
+                            <span>Live Project Costing & Status</span>
+                            <span class="text-emerald-400">Server Response: 42ms (Singapore Cloud)</span>
+                        </div>
+                        <div class="p-4 overflow-x-auto">
+                            <table class="w-full text-left text-xs en-font">
+                                <thead>
+                                    <tr class="text-slate-400 border-b border-slate-700">
+                                        <th class="pb-2">Project Name</th>
+                                        <th class="pb-2">Site Engineer</th>
+                                        <th class="pb-2">Progress</th>
+                                        <th class="pb-2">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800 text-slate-200">
+                                    <tr>
+                                        <td class="py-2.5 font-semibold">Uttara Commercial Tower</td>
+                                        <td class="py-2.5">Engr. Tareq</td>
+                                        <td class="py-2.5">78%</td>
+                                        <td class="py-2.5"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 font-semibold">Mirpur Green Residency</td>
+                                        <td class="py-2.5">Engr. Nayeem</td>
+                                        <td class="py-2.5">45%</td>
+                                        <td class="py-2.5"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400">Material Dispatch</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else {
+                titleEl.textContent = 'Retail & Shop POS Billing Terminal';
+                tabPos.className = 'px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-bold';
+                tabErp.className = 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 font-semibold';
+
+                bodyEl.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 en-font">
+                        <div class="bg-slate-800/80 border border-slate-700 p-4 rounded-xl">
+                            <div class="text-xs text-slate-400">Today's Total Sales</div>
+                            <div class="text-2xl font-extrabold text-emerald-400 mt-1">৳1,24,800</div>
+                            <div class="text-[11px] text-emerald-300 mt-1">+18% vs yesterday</div>
+                        </div>
+                        <div class="bg-slate-800/80 border border-slate-700 p-4 rounded-xl">
+                            <div class="text-xs text-slate-400">Invoices Generated</div>
+                            <div class="text-2xl font-extrabold text-sky-400 mt-1">96 Bills</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Barcode & Thermal Ready</div>
+                        </div>
+                        <div class="bg-slate-800/80 border border-slate-700 p-4 rounded-xl">
+                            <div class="text-xs text-slate-400">Low Stock Alerts</div>
+                            <div class="text-2xl font-extrabold text-amber-400 mt-1">4 Items</div>
+                            <div class="text-[11px] text-amber-300 mt-1">Auto-Reorder Ready</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-xs text-slate-300">
+                            <strong class="text-white block text-sm mb-1">সুপার-ফাস্ট বিলিং ও ইনভেন্টরি কন্ট্রোল</strong>
+                            আপনার দোকানের প্রতিটি সেলস রিয়েল-টাইমে আপডেট হবে এবং মালিক পৃথিবীর যেকোনো প্রান্ত থেকে মোবাইল অ্যাপে হিসাব দেখতে পারবেন।
+                        </div>
+                        <button onclick="closeModal('software-demo-modal'); openQuoteModal();" class="shrink-0 px-4 py-2.5 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs">
+                            আপনার দোকানের জন্য নিন
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // General Modal & Form Helpers
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function openLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function openQuoteModal() {
+            document.getElementById('quote-modal').classList.remove('hidden');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function handleMentorSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('ধন্যবাদ! মেন্টর হিসেবে আপনার আবেদন জমা হয়েছে।');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            closeModal('login-modal');
+            showToast('সফলভাবে Career Proof ড্যাশবোর্ডে লগইন হয়েছে!');
+        }
+
+        function handleQuoteSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            closeModal('quote-modal');
+            showToast('আপনার সফটওয়্যার কোটেশন রিকোয়েস্ট গৃহীত হয়েছে!');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCourses('all');
+            updateCartBadge();
+        });
+    </script>
+</body>
+</html>
