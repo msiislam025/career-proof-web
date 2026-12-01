@@ -13,17 +13,34 @@ import CartModal from "@/components/modals/CartModal";
 import LoginModal from "@/components/modals/LoginModal";
 import QuoteModal from "@/components/modals/QuoteModal";
 import ToastNotification from "@/components/ToastNotification";
+import { prisma } from "@/lib/prisma";
+import { mapPrismaCourse } from "@/lib/courseMapper";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const [courseRows, productRows] = await Promise.all([
+    prisma.course.findMany({
+      where: { isPublished: true },
+      orderBy: { id: "asc" },
+    }),
+    prisma.digitalProduct.findMany({
+      where: { isPublished: true },
+      orderBy: { id: "asc" },
+    }),
+  ]);
+
+  const courses = courseRows.map(mapPrismaCourse);
+
   return (
     <>
       <AnnouncementBar />
       <Header />
       <main>
         <HeroSection />
-        <CoursesSection />
+        <CoursesSection initialCourses={courses} />
         <MentorSection />
-        <DigitalStoreSection />
+        <DigitalStoreSection initialProducts={productRows} />
         <SoftwareErpSection />
         <SocialHubSection />
       </main>
@@ -39,4 +56,3 @@ export default function HomePage() {
     </>
   );
 }
-

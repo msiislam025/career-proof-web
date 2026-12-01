@@ -10,13 +10,32 @@ export default function MentorSection() {
   const [expertise, setExpertise] = useState("AI & Cloud Video");
   const [topic, setTopic] = useState("");
 
-  const handleMentorSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleMentorSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setName("");
-    setPhone("");
-    setExpertise("AI & Cloud Video");
-    setTopic("");
-    showToast("ধন্যবাদ! মেন্টর হিসেবে আপনার আবেদন জমা হয়েছে।");
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/mentors", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, phone, expertise, topic }),
+      });
+      if (!res.ok) {
+        const data = await res.json();
+        showToast(data.error || "আবেদন জমা দেওয়া যায়নি।");
+        return;
+      }
+      setName("");
+      setPhone("");
+      setExpertise("AI & Cloud Video");
+      setTopic("");
+      showToast("ধন্যবাদ! মেন্টর হিসেবে আপনার আবেদন ডাটাবেজে জমা হয়েছে।");
+    } catch {
+      showToast("সার্ভারের সাথে সংযোগ করা যায়নি।");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

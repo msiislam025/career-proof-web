@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  phone        String?
+  passwordHash String
+  role         String   @default("STUDENT") // ADMIN | STUDENT | MENTOR
+  createdAt    DateTime @default(now())
+  orders       Order[]
+}
+
+model Course {
+  id            Int      @id @default(autoincrement())
+  category      String   // ai-video | civil | career
+  categoryLabel String
+  badgeColor    String   @default("bg-purple-100 text-purple-700")
+  gradient      String   @default("from-indigo-900 via-purple-900 to-slate-900")
+  icon          String   @default("fa-solid fa-graduation-cap")
+  title         String
+  mentor        String
+  lessons       String
+  rating        String   @default("4.9")
+  students      String   @default("100+")
+  price         Int
+  oldPrice      Int
+  modules       String   // JSON stringified string[]
+  isPublished   Boolean  @default(true)
+  createdAt     DateTime @default(now())
+}
+
+model DigitalProduct {
+  id                 Int      @id @default(autoincrement())
+  title              String
+  cartName           String
+  badge              String
+  badgeClasses       String   @default("bg-emerald-50 text-emerald-700 border-emerald-200")
+  icon               String   @default("fa-solid fa-file-lines")
+  iconWrapperClasses String   @default("bg-emerald-100 text-emerald-700")
+  description        String
+  oldPrice           Int
+  price              Int
+  isPublished        Boolean  @default(true)
+  createdAt          DateTime @default(now())
+}
+
+model Order {
+  id            Int         @id @default(autoincrement())
+  orderNumber   String      @unique
+  userId        Int?
+  user          User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName  String
+  customerPhone String
+  customerEmail String?
+  paymentMethod String      // bKash | Nagad | Card / Bank
+  totalAmount   Int
+  status        String      @default("COMPLETED") // PENDING | COMPLETED | CANCELLED
+  items         OrderItem[]
+  createdAt     DateTime    @default(now())
+}
+
+model OrderItem {
+  id       Int    @id @default(autoincrement())
+  orderId  Int
+  order    Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  itemName String
+  itemType String // Course | Digital Asset
+  price    Int
+}
+
+model QuoteRequest {
+  id           Int      @id @default(autoincrement())
+  orgName      String
+  phone        String
+  serviceType  String
+  requirements String   @default("")
+  status       String   @default("NEW") // NEW | CONTACTED | QUOTED | CLOSED
+  createdAt    DateTime @default(now())
+}
+
+model MentorApplication {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  expertise String
+  topic     String
+  status    String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  createdAt DateTime @default(now())
+}

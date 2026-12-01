@@ -30,6 +30,11 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
+
+# database
+prisma/*.db
+prisma/*.db-journal
 
 # typescript
 *.tsbuildinfo

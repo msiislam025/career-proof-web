@@ -9,17 +9,35 @@ export default function QuoteModal() {
   const [phone, setPhone] = useState("");
   const [serviceType, setServiceType] = useState("দোকান / শোরুম POS সফটওয়্যার");
   const [requirements, setRequirements] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   if (!isQuoteOpen) return null;
 
-  const handleQuoteSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleQuoteSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setOrgName("");
-    setPhone("");
-    setServiceType("দোকান / শোরুম POS সফটওয়্যার");
-    setRequirements("");
-    closeQuoteModal();
-    showToast("আপনার সফটওয়্যার কোটেশন রিকোয়েস্ট গৃহীত হয়েছে!");
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/quotes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orgName, phone, serviceType, requirements }),
+      });
+      if (!res.ok) {
+        const data = await res.json();
+        showToast(data.error || "কোটেশন পাঠাতে সমস্যা হয়েছে।");
+        return;
+      }
+      setOrgName("");
+      setPhone("");
+      setServiceType("দোকান / শোরুম POS সফটওয়্যার");
+      setRequirements("");
+      closeQuoteModal();
+      showToast("আপনার সফটওয়্যার কোটেশন রিকোয়েস্ট ডাটাবেজে সংরক্ষিত হয়েছে!");
+    } catch {
+      showToast("সার্ভারের সাথে সংযোগ করা যায়নি।");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -82,13 +100,13 @@ export default function QuoteModal() {
           />
           <button
             type="submit"
-            className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
+            disabled={submitting}
+            className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold text-sm"
           >
-            কোটেশন রিকোয়েস্ট পাঠান
+            {submitting ? "পাঠানো হচ্ছে..." : "কোটেশন রিকোয়েস্ট পাঠান"}
           </button>
         </form>
       </div>
     </div>
   );
 }
-

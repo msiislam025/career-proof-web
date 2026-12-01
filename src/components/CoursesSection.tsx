@@ -1,17 +1,29 @@
 "use client";
 
-import { useState } from "react";
-import { CourseCategory, courseCategories, coursesData } from "@/data/careerProofData";
+import { useEffect, useState } from "react";
+import { Course, CourseCategory, courseCategories, coursesData } from "@/data/careerProofData";
 import { useCareerProof } from "@/context/CareerProofContext";
 
-export default function CoursesSection() {
+interface CoursesSectionProps {
+  initialCourses?: Course[];
+}
+
+export default function CoursesSection({ initialCourses }: CoursesSectionProps) {
   const [activeCategory, setActiveCategory] = useState<CourseCategory>("all");
-  const { openSyllabus, addToCart } = useCareerProof();
+  const { openSyllabus, addToCart, setCourses } = useCareerProof();
+
+  const courses = initialCourses && initialCourses.length > 0 ? initialCourses : coursesData;
+
+  useEffect(() => {
+    if (initialCourses && initialCourses.length > 0) {
+      setCourses(initialCourses);
+    }
+  }, [initialCourses, setCourses]);
 
   const filteredCourses =
     activeCategory === "all"
-      ? coursesData
-      : coursesData.filter((course) => course.category === activeCategory);
+      ? courses
+      : courses.filter((course) => course.category === activeCategory);
 
   return (
     <section id="courses" className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -124,4 +136,3 @@ export default function CoursesSection() {
     </section>
   );
 }
-

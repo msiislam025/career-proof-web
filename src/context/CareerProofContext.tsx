@@ -5,11 +5,34 @@ import { CartItem, Course, coursesData, initialCartItems } from "@/data/careerPr
 
 export type DemoMode = "ERP" | "POS";
 
+export interface AuthUser {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  role: string;
+}
+
+export interface CheckoutPayload {
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+  paymentMethod: string;
+}
+
 interface CareerProofContextValue {
+  user: AuthUser | null;
+  isAuthLoading: boolean;
+  setUser: (user: AuthUser | null) => void;
+  logout: () => Promise<void>;
+
+  courses: Course[];
+  setCourses: (courses: Course[]) => void;
+
   cart: CartItem[];
   addToCart: (name: string, price: number, type: CartItem["type"]) => void;
   removeFromCart: (index: number) => void;
-  completeCheckout: () => void;
+  completeCheckout: (payload: CheckoutPayload) => Promise<{ ok: boolean; error?: string; orderNumber?: string }>;
 
   selectedCourse: Course | null;
   openSyllabus: (courseId: number) => void;
@@ -40,8 +63,14 @@ interface CareerProofContextValue {
 
 const CareerProofContext = createContext<CareerProofContextValue | undefined>(undefined);
 
+const CART_STORAGE_KEY = "career_proof_cart_v1";
+
 export function CareerProofProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [isAuthLoading, setIsAuthLoading] = useState(true);
+  const [courses, setCourses] = useState<Course[]>(coursesData);
   const [cart, setCart] = useState<CartItem[]>(initialCartItems);
+  const [cartHydrated, setCartHydrated] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
 
   const [isDemoOpen, setIsDemoOpen] = useState(false);
@@ -74,6 +103,59 @@ export function CareerProofProvider({ children }: { children: React.ReactNode })
     };
   }, []);
 
+  // Load current user session
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/me")
+      .then((res) => (res.ok ? res.json() : { user: null }))
+      .then((data) => {
+        if (active) {
+          setUser(data.user ?? null);
+        }
+      })
+      .catch(() => {
+        if (active) setUser(null);
+      })
+      .finally(() => {
+        if (active) setIsAuthLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Hydrate cart from localStorage
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(CART_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          setCart(parsed);
+        }
+      }
+    } catch {
+      // ignore storage errors
+    } finally {
+      setCartHydrated(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!cartHydrated) return;
+    try {
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      // ignore storage errors
+    }
+  }, [cart, cartHydrated]);
+
+  const logout = useCallback(async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setUser(null);
+    showToast("সফলভাবে লগআউট হয়েছে।");
+  }, [showToast]);
+
   const addToCart = useCallback(
     (name: string, price: number, type: CartItem["type"]) => {
       setCart((prev) => [...prev, { name, price, type }]);
@@ -86,20 +168,48 @@ export function CareerProofProvider({ children }: { children: React.ReactNode })
     setCart((prev) => prev.filter((_, idx) => idx !== index));
   }, []);
 
-  const completeCheckout = useCallback(() => {
-    if (cart.length === 0) {
-      showToast("অনুগ্রহ করে প্রথমে একটি কোর্স বা প্রোডাক্ট কার্টে যোগ করুন।");
-      return;
-    }
-    setCart([]);
-    setIsCartOpen(false);
-    showToast("পেমেন্ট সফল হয়েছে! আপনার ড্যাশবোর্ডে অ্যাক্সেস চালু হয়ে গেছে।");
-  }, [cart.length, showToast]);
+  const completeCheckout = useCallback(
+    async (payload: CheckoutPayload) => {
+      if (cart.length === 0) {
+        showToast("অনুগ্রহ করে প্রথমে একটি কোর্স বা প্রোডাক্ট কার্টে যোগ করুন।");
+        return { ok: false, error: "কার্ট খালি।" };
+      }
 
-  const openSyllabus = useCallback((courseId: number) => {
-    const found = coursesData.find((c) => c.id === courseId) ?? null;
-    setSelectedCourse(found);
-  }, []);
+      try {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...payload,
+            items: cart,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          return { ok: false, error: data.error || "অর্ডার সম্পন্ন হয়নি।" };
+        }
+
+        setCart([]);
+        setIsCartOpen(false);
+        showToast(`অর্ডার (${data.order.orderNumber}) সফল হয়েছে! ড্যাশবোর্ডে অ্যাক্সেস চালু হয়েছে।`);
+        return { ok: true, orderNumber: data.order.orderNumber };
+      } catch {
+        return { ok: false, error: "সার্ভারের সাথে সংযোগ করা যায়নি।" };
+      }
+    },
+    [cart, showToast]
+  );
+
+  const openSyllabus = useCallback(
+    (courseId: number) => {
+      const found =
+        courses.find((c) => c.id === courseId) ??
+        coursesData.find((c) => c.id === courseId) ??
+        null;
+      setSelectedCourse(found);
+    },
+    [courses]
+  );
 
   const closeSyllabus = useCallback(() => setSelectedCourse(null), []);
 
@@ -136,6 +246,12 @@ export function CareerProofProvider({ children }: { children: React.ReactNode })
   return (
     <CareerProofContext.Provider
       value={{
+        user,
+        isAuthLoading,
+        setUser,
+        logout,
+        courses,
+        setCourses,
         cart,
         addToCart,
         removeFromCart,
@@ -174,4 +290,3 @@ export function useCareerProof() {
   }
   return ctx;
 }
-

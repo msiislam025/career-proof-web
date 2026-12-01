@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useCareerProof } from "@/context/CareerProofContext";
 
 export default function Header() {
-  const { cart, openCartModal, openLoginModal, openSoftwareDemo } = useCareerProof();
+  const { user, logout, cart, openCartModal, openLoginModal, openSoftwareDemo } = useCareerProof();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => setMobileMenuOpen((prev) => !prev);
@@ -70,7 +71,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => openSoftwareDemo("ERP")}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-brand-navy border border-slate-300 transition-all en-font"
+              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-brand-navy border border-slate-300 transition-all en-font"
               title="Access Cloud ERP/POS Subdomain"
             >
               <i className="fa-solid fa-server text-emerald-600" />
@@ -93,15 +94,45 @@ export default function Header() {
               </span>
             </button>
 
-            {/* Student / User Login */}
-            <button
-              type="button"
-              onClick={openLoginModal}
-              className="px-4 py-2 rounded-lg bg-brand-navy hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5"
-            >
-              <i className="fa-regular fa-user text-emerald-400" />
-              <span>লগইন</span>
-            </button>
+            {/* Auth / Dashboard / Admin Controls */}
+            {user ? (
+              <div className="flex items-center gap-2">
+                {user.role === "ADMIN" ? (
+                  <Link
+                    href="/admin"
+                    className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center gap-1.5 en-font"
+                  >
+                    <i className="fa-solid fa-gauge-high" />
+                    <span>Admin</span>
+                  </Link>
+                ) : (
+                  <Link
+                    href="/dashboard"
+                    className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center gap-1.5"
+                  >
+                    <i className="fa-solid fa-graduation-cap" />
+                    <span className="hidden sm:inline">ড্যাশবোর্ড</span>
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={logout}
+                  title={`Logout (${user.name})`}
+                  className="p-2 rounded-lg bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 transition-colors"
+                >
+                  <i className="fa-solid fa-right-from-bracket text-sm" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={openLoginModal}
+                className="px-4 py-2 rounded-lg bg-brand-navy hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5"
+              >
+                <i className="fa-regular fa-user text-emerald-400" />
+                <span>লগইন</span>
+              </button>
+            )}
 
             {/* Mobile Menu Toggle */}
             <button
@@ -159,6 +190,15 @@ export default function Header() {
         >
           মেন্টর হিসেবে যোগ দিন (Royalty Program)
         </a>
+        {user && (
+          <Link
+            href={user.role === "ADMIN" ? "/admin" : "/dashboard"}
+            onClick={closeMobileMenu}
+            className="block py-2 px-3 rounded-lg bg-emerald-50 font-bold text-emerald-700"
+          >
+            {user.role === "ADMIN" ? "Admin Dashboard" : "My Student Dashboard"}
+          </Link>
+        )}
         <div className="pt-2 border-t border-slate-100">
           <button
             type="button"
@@ -175,4 +215,3 @@ export default function Header() {
     </header>
   );
 }
-

@@ -1,10 +1,15 @@
 "use client";
 
-import { digitalProducts } from "@/data/careerProofData";
+import { DigitalProduct, digitalProducts } from "@/data/careerProofData";
 import { useCareerProof } from "@/context/CareerProofContext";
 
-export default function DigitalStoreSection() {
+interface DigitalStoreSectionProps {
+  initialProducts?: DigitalProduct[];
+}
+
+export default function DigitalStoreSection({ initialProducts }: DigitalStoreSectionProps) {
   const { addToCart } = useCareerProof();
+  const products = initialProducts && initialProducts.length > 0 ? initialProducts : digitalProducts;
 
   return (
     <section id="digital-store" className="py-16 bg-white border-y border-slate-200">
@@ -23,7 +28,7 @@ export default function DigitalStoreSection() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {digitalProducts.map((product) => (
+          {products.map((product) => (
             <div
               key={product.id}
               className="bg-brand-surface border border-slate-200 rounded-2xl p-5 flex flex-col justify-between card-hover"
@@ -68,4 +73,3 @@ export default function DigitalStoreSection() {
     </section>
   );
 }
-
