@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { store, StoredOrder } from "@/lib/store";
 import { getSessionUser, requireAdmin } from "@/lib/auth";
 
 export async function GET() {
@@ -8,11 +8,9 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const orders = await prisma.order.findMany({
-    where: user.role === "ADMIN" ? undefined : { userId: user.id },
-    include: { items: true },
-    orderBy: { createdAt: "desc" },
-  });
+  const orders = store.orders
+    .filter((o) => user.role === "ADMIN" || o.userId === user.id)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
   return NextResponse.json({ orders });
 }
@@ -36,13 +34,13 @@ export async function POST(request: Request) {
     }
 
     if (rawItems.length === 0) {
-      return NextResponse.json(
-        { error: "আপনার কার্ট খালি।" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "আপনার কার্ট খালি।" }, { status: 400 });
     }
 
+    const orderId = store.nextIds.order++;
     const items = rawItems.map((it: { name: string; type: string; price: number }) => ({
+      id: store.nextIds.orderItem++,
+      orderId,
       itemName: String(it.name),
       itemType: String(it.type || "Course"),
       price: Number(it.price) || 0,
@@ -51,23 +49,21 @@ export async function POST(request: Request) {
     const totalAmount = items.reduce((sum: number, it: { price: number }) => sum + it.price, 0);
     const orderNumber = `CP-${Math.floor(1000 + Math.random() * 9000)}-${Date.now().toString().slice(-3)}`;
 
-    const order = await prisma.order.create({
-      data: {
-        orderNumber,
-        userId: user?.id ?? null,
-        customerName,
-        customerPhone,
-        customerEmail,
-        paymentMethod,
-        totalAmount,
-        status: "COMPLETED",
-        items: {
-          create: items,
-        },
-      },
-      include: { items: true },
-    });
+    const order: StoredOrder = {
+      id: orderId,
+      orderNumber,
+      userId: user?.id ?? null,
+      customerName,
+      customerPhone,
+      customerEmail,
+      paymentMethod,
+      totalAmount,
+      status: "COMPLETED",
+      items,
+      createdAt: new Date().toISOString(),
+    };
 
+    store.orders.push(order);
     return NextResponse.json({ order }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "অর্ডার সম্পন্ন করতে সমস্যা হয়েছে।" }, { status: 500 });

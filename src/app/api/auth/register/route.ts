@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { prisma } from "@/lib/prisma";
+import { store } from "@/lib/store";
 import { SESSION_COOKIE_NAME, signSessionToken } from "@/lib/auth";
 
 export async function POST(request: Request) {
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const existing = await prisma.user.findUnique({ where: { email } });
+    const existing = store.users.find((u) => u.email.toLowerCase() === email);
     if (existing) {
       return NextResponse.json(
         { error: "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে।" },
@@ -27,31 +27,36 @@ export async function POST(request: Request) {
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const user = await prisma.user.create({
-      data: {
-        name,
-        email,
-        phone: phone || null,
-        passwordHash,
-        role: "STUDENT",
-      },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        phone: true,
-        role: true,
-      },
-    });
+    const newUser = {
+      id: store.nextIds.user++,
+      name,
+      email,
+      phone: phone || null,
+      passwordHash,
+      role: "STUDENT" as const,
+      createdAt: new Date().toISOString(),
+    };
+    store.users.push(newUser);
 
     const token = signSessionToken({
-      userId: user.id,
-      email: user.email,
-      role: user.role,
-      name: user.name,
+      userId: newUser.id,
+      email: newUser.email,
+      role: newUser.role,
+      name: newUser.name,
     });
 
-    const response = NextResponse.json({ user }, { status: 201 });
+    const response = NextResponse.json(
+      {
+        user: {
+          id: newUser.id,
+          name: newUser.name,
+          email: newUser.email,
+          phone: newUser.phone,
+          role: newUser.role,
+        },
+      },
+      { status: 201 }
+    );
     response.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: "lax",

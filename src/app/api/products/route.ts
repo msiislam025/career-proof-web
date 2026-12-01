@@ -1,21 +1,14 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { store } from "@/lib/store";
 import { requireAdmin } from "@/lib/auth";
 
 export async function GET(request: Request) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const includeAll = searchParams.get("all") === "1";
-
-    const products = await prisma.digitalProduct.findMany({
-      where: includeAll ? undefined : { isPublished: true },
-      orderBy: { id: "asc" },
-    });
-
-    return NextResponse.json({ products });
-  } catch {
-    return NextResponse.json({ error: "Failed to load products" }, { status: 500 });
-  }
+  const { searchParams } = new URL(request.url);
+  const includeAll = searchParams.get("all") === "1";
+  const products = includeAll
+    ? store.products
+    : store.products.filter((p) => p.isPublished);
+  return NextResponse.json({ products });
 }
 
 export async function POST(request: Request) {
@@ -40,21 +33,22 @@ export async function POST(request: Request) {
       );
     }
 
-    const product = await prisma.digitalProduct.create({
-      data: {
-        title,
-        cartName,
-        badge,
-        badgeClasses: String(body.badgeClasses || "bg-emerald-50 text-emerald-700 border-emerald-200"),
-        icon: String(body.icon || "fa-solid fa-file-arrow-down"),
-        iconWrapperClasses: String(body.iconWrapperClasses || "bg-emerald-100 text-emerald-700"),
-        description,
-        oldPrice,
-        price,
-        isPublished: body.isPublished !== false,
-      },
-    });
+    const product = {
+      id: store.nextIds.product++,
+      title,
+      cartName,
+      badge,
+      badgeClasses: String(body.badgeClasses || "bg-emerald-50 text-emerald-700 border-emerald-200"),
+      icon: String(body.icon || "fa-solid fa-file-arrow-down"),
+      iconWrapperClasses: String(body.iconWrapperClasses || "bg-emerald-100 text-emerald-700"),
+      description,
+      oldPrice,
+      price,
+      isPublished: body.isPublished !== false,
+      createdAt: new Date().toISOString(),
+    };
 
+    store.products.push(product);
     return NextResponse.json({ product }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "প্রোডাক্ট যোগ করতে সমস্যা হয়েছে।" }, { status: 500 });

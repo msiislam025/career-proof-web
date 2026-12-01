@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { store, StoredQuote } from "@/lib/store";
 import { requireAdmin } from "@/lib/auth";
 
 export async function PATCH(
@@ -13,8 +13,9 @@ export async function PATCH(
 
   const { id } = await context.params;
   const quoteId = Number(id);
-  if (!Number.isInteger(quoteId)) {
-    return NextResponse.json({ error: "Invalid quote ID" }, { status: 400 });
+  const quote = store.quotes.find((q) => q.id === quoteId);
+  if (!quote) {
+    return NextResponse.json({ error: "Quote not found" }, { status: 404 });
   }
 
   try {
@@ -24,11 +25,7 @@ export async function PATCH(
       return NextResponse.json({ error: "Invalid status" }, { status: 400 });
     }
 
-    const quote = await prisma.quoteRequest.update({
-      where: { id: quoteId },
-      data: { status },
-    });
-
+    quote.status = status as StoredQuote["status"];
     return NextResponse.json({ quote });
   } catch {
     return NextResponse.json({ error: "আপডেট করা যায়নি।" }, { status: 500 });
@@ -46,14 +43,11 @@ export async function DELETE(
 
   const { id } = await context.params;
   const quoteId = Number(id);
-  if (!Number.isInteger(quoteId)) {
-    return NextResponse.json({ error: "Invalid quote ID" }, { status: 400 });
+  const idx = store.quotes.findIndex((q) => q.id === quoteId);
+  if (idx === -1) {
+    return NextResponse.json({ error: "Quote not found" }, { status: 404 });
   }
 
-  try {
-    await prisma.quoteRequest.delete({ where: { id: quoteId } });
-    return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ error: "ডিলিট করা যায়নি।" }, { status: 500 });
-  }
+  store.quotes.splice(idx, 1);
+  return NextResponse.json({ ok: true });
 }

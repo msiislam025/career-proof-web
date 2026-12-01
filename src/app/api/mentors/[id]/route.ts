@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { store, StoredMentorApp } from "@/lib/store";
 import { requireAdmin } from "@/lib/auth";
 
 export async function PATCH(
@@ -13,8 +13,9 @@ export async function PATCH(
 
   const { id } = await context.params;
   const appId = Number(id);
-  if (!Number.isInteger(appId)) {
-    return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
+  const application = store.mentorApplications.find((m) => m.id === appId);
+  if (!application) {
+    return NextResponse.json({ error: "Application not found" }, { status: 404 });
   }
 
   try {
@@ -24,11 +25,7 @@ export async function PATCH(
       return NextResponse.json({ error: "Invalid status" }, { status: 400 });
     }
 
-    const application = await prisma.mentorApplication.update({
-      where: { id: appId },
-      data: { status },
-    });
-
+    application.status = status as StoredMentorApp["status"];
     return NextResponse.json({ application });
   } catch {
     return NextResponse.json({ error: "আপডেট করা যায়নি।" }, { status: 500 });
@@ -46,14 +43,11 @@ export async function DELETE(
 
   const { id } = await context.params;
   const appId = Number(id);
-  if (!Number.isInteger(appId)) {
-    return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
+  const idx = store.mentorApplications.findIndex((m) => m.id === appId);
+  if (idx === -1) {
+    return NextResponse.json({ error: "Application not found" }, { status: 404 });
   }
 
-  try {
-    await prisma.mentorApplication.delete({ where: { id: appId } });
-    return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ error: "ডিলিট করা যায়নি।" }, { status: 500 });
-  }
+  store.mentorApplications.splice(idx, 1);
+  return NextResponse.json({ ok: true });
 }

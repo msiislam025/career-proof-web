@@ -13,24 +13,13 @@ import CartModal from "@/components/modals/CartModal";
 import LoginModal from "@/components/modals/LoginModal";
 import QuoteModal from "@/components/modals/QuoteModal";
 import ToastNotification from "@/components/ToastNotification";
-import { prisma } from "@/lib/prisma";
-import { mapPrismaCourse } from "@/lib/courseMapper";
+import { store } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [courseRows, productRows] = await Promise.all([
-    prisma.course.findMany({
-      where: { isPublished: true },
-      orderBy: { id: "asc" },
-    }),
-    prisma.digitalProduct.findMany({
-      where: { isPublished: true },
-      orderBy: { id: "asc" },
-    }),
-  ]);
-
-  const courses = courseRows.map(mapPrismaCourse);
+  const courses = store.courses.filter((c) => c.isPublished);
+  const products = store.products.filter((p) => p.isPublished);
 
   return (
     <>
@@ -40,7 +29,7 @@ export default async function HomePage() {
         <HeroSection />
         <CoursesSection initialCourses={courses} />
         <MentorSection />
-        <DigitalStoreSection initialProducts={productRows} />
+        <DigitalStoreSection initialProducts={products} />
         <SoftwareErpSection />
         <SocialHubSection />
       </main>

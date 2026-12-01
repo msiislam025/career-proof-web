@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { store } from "@/lib/store";
 import { requireAdmin } from "@/lib/auth";
-import { mapPrismaCourse } from "@/lib/courseMapper";
 
 export async function GET() {
   const admin = await requireAdmin();
@@ -9,25 +8,26 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const [courses, products, orders, quotes, mentorApplications, users] = await Promise.all([
-    prisma.course.findMany({ orderBy: { id: "asc" } }),
-    prisma.digitalProduct.findMany({ orderBy: { id: "asc" } }),
-    prisma.order.findMany({ include: { items: true }, orderBy: { createdAt: "desc" } }),
-    prisma.quoteRequest.findMany({ orderBy: { createdAt: "desc" } }),
-    prisma.mentorApplication.findMany({ orderBy: { createdAt: "desc" } }),
-    prisma.user.findMany({
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        phone: true,
-        role: true,
-        createdAt: true,
-        _count: { select: { orders: true } },
-      },
-      orderBy: { createdAt: "desc" },
-    }),
-  ]);
+  const orders = [...store.orders].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+  const quotes = [...store.quotes].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+  const mentorApplications = [...store.mentorApplications].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+  const users = store.users.map((u) => ({
+    id: u.id,
+    name: u.name,
+    email: u.email,
+    phone: u.phone,
+    role: u.role,
+    createdAt: u.createdAt,
+    _count: {
+      orders: store.orders.filter((o) => o.userId === u.id).length,
+    },
+  }));
 
   const totalRevenue = orders
     .filter((o) => o.status === "COMPLETED")
@@ -39,15 +39,15 @@ export async function GET() {
       totalOrders: orders.length,
       completedOrders: orders.filter((o) => o.status === "COMPLETED").length,
       pendingOrders: orders.filter((o) => o.status === "PENDING").length,
-      totalCourses: courses.length,
-      totalProducts: products.length,
+      totalCourses: store.courses.length,
+      totalProducts: store.products.length,
       newQuotes: quotes.filter((q) => q.status === "NEW").length,
       totalQuotes: quotes.length,
       pendingMentors: mentorApplications.filter((m) => m.status === "PENDING").length,
       totalUsers: users.length,
     },
-    courses: courses.map(mapPrismaCourse),
-    products,
+    courses: store.courses,
+    products: store.products,
     orders,
     quotes,
     mentorApplications,

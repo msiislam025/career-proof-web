@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { store } from "@/lib/store";
 import { requireAdmin } from "@/lib/auth";
 
 export async function PATCH(
@@ -13,27 +13,21 @@ export async function PATCH(
 
   const { id } = await context.params;
   const productId = Number(id);
-  if (!Number.isInteger(productId)) {
-    return NextResponse.json({ error: "Invalid product ID" }, { status: 400 });
+  const product = store.products.find((p) => p.id === productId);
+  if (!product) {
+    return NextResponse.json({ error: "Product not found" }, { status: 404 });
   }
 
   try {
     const body = await request.json();
-    const data: Record<string, unknown> = {};
-
-    if (body.title !== undefined) data.title = String(body.title).trim();
-    if (body.cartName !== undefined) data.cartName = String(body.cartName).trim();
-    if (body.badge !== undefined) data.badge = String(body.badge).trim();
-    if (body.description !== undefined) data.description = String(body.description).trim();
-    if (body.price !== undefined) data.price = Number(body.price);
-    if (body.oldPrice !== undefined) data.oldPrice = Number(body.oldPrice);
-    if (body.icon !== undefined) data.icon = String(body.icon);
-    if (body.isPublished !== undefined) data.isPublished = Boolean(body.isPublished);
-
-    const product = await prisma.digitalProduct.update({
-      where: { id: productId },
-      data,
-    });
+    if (body.title !== undefined) product.title = String(body.title).trim();
+    if (body.cartName !== undefined) product.cartName = String(body.cartName).trim();
+    if (body.badge !== undefined) product.badge = String(body.badge).trim();
+    if (body.description !== undefined) product.description = String(body.description).trim();
+    if (body.price !== undefined) product.price = Number(body.price);
+    if (body.oldPrice !== undefined) product.oldPrice = Number(body.oldPrice);
+    if (body.icon !== undefined) product.icon = String(body.icon);
+    if (body.isPublished !== undefined) product.isPublished = Boolean(body.isPublished);
 
     return NextResponse.json({ product });
   } catch {
@@ -52,14 +46,11 @@ export async function DELETE(
 
   const { id } = await context.params;
   const productId = Number(id);
-  if (!Number.isInteger(productId)) {
-    return NextResponse.json({ error: "Invalid product ID" }, { status: 400 });
+  const idx = store.products.findIndex((p) => p.id === productId);
+  if (idx === -1) {
+    return NextResponse.json({ error: "Product not found" }, { status: 404 });
   }
 
-  try {
-    await prisma.digitalProduct.delete({ where: { id: productId } });
-    return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ error: "প্রোডাক্ট মুছতে সমস্যা হয়েছে।" }, { status: 500 });
-  }
+  store.products.splice(idx, 1);
+  return NextResponse.json({ ok: true });
 }

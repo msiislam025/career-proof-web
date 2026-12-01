@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
-import { prisma } from "@/lib/prisma";
+import { store } from "@/lib/store";
 
 const SESSION_COOKIE_NAME = "cp_session";
 
@@ -51,18 +51,17 @@ export async function getSessionUser() {
   const payload = verifySessionToken(token);
   if (!payload) return null;
 
-  const user = await prisma.user.findUnique({
-    where: { id: payload.userId },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      phone: true,
-      role: true,
-      createdAt: true,
-    },
-  });
-  return user;
+  const user = store.users.find((u) => u.id === payload.userId);
+  if (!user) return null;
+
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    phone: user.phone,
+    role: user.role,
+    createdAt: user.createdAt,
+  };
 }
 
 export async function requireAdmin() {

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { store, StoredOrder } from "@/lib/store";
 import { requireAdmin } from "@/lib/auth";
 
 export async function PATCH(
@@ -13,8 +13,9 @@ export async function PATCH(
 
   const { id } = await context.params;
   const orderId = Number(id);
-  if (!Number.isInteger(orderId)) {
-    return NextResponse.json({ error: "Invalid order ID" }, { status: 400 });
+  const order = store.orders.find((o) => o.id === orderId);
+  if (!order) {
+    return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
 
   try {
@@ -24,12 +25,7 @@ export async function PATCH(
       return NextResponse.json({ error: "Invalid status" }, { status: 400 });
     }
 
-    const order = await prisma.order.update({
-      where: { id: orderId },
-      data: { status },
-      include: { items: true },
-    });
-
+    order.status = status as StoredOrder["status"];
     return NextResponse.json({ order });
   } catch {
     return NextResponse.json({ error: "অর্ডার আপডেট করা যায়নি।" }, { status: 500 });
@@ -47,14 +43,11 @@ export async function DELETE(
 
   const { id } = await context.params;
   const orderId = Number(id);
-  if (!Number.isInteger(orderId)) {
-    return NextResponse.json({ error: "Invalid order ID" }, { status: 400 });
+  const idx = store.orders.findIndex((o) => o.id === orderId);
+  if (idx === -1) {
+    return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
 
-  try {
-    await prisma.order.delete({ where: { id: orderId } });
-    return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ error: "অর্ডার ডিলিট করা যায়নি।" }, { status: 500 });
-  }
+  store.orders.splice(idx, 1);
+  return NextResponse.json({ ok: true });
 }

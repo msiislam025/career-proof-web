@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { store } from "@/lib/store";
 import { requireAdmin } from "@/lib/auth";
 
 export async function GET() {
@@ -8,9 +8,9 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const applications = await prisma.mentorApplication.findMany({
-    orderBy: { createdAt: "desc" },
-  });
+  const applications = [...store.mentorApplications].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
   return NextResponse.json({ applications });
 }
 
@@ -29,16 +29,17 @@ export async function POST(request: Request) {
       );
     }
 
-    const application = await prisma.mentorApplication.create({
-      data: {
-        name,
-        phone,
-        expertise,
-        topic,
-        status: "PENDING",
-      },
-    });
+    const application = {
+      id: store.nextIds.mentor++,
+      name,
+      phone,
+      expertise,
+      topic,
+      status: "PENDING" as const,
+      createdAt: new Date().toISOString(),
+    };
 
+    store.mentorApplications.push(application);
     return NextResponse.json({ application }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "আবেদন জমা দেওয়া যায়নি।" }, { status: 500 });

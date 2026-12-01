@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { store } from "@/lib/store";
 import { requireAdmin } from "@/lib/auth";
-import { mapPrismaCourse } from "@/lib/courseMapper";
+import type { CourseCategory } from "@/data/careerProofData";
 
 export async function PATCH(
   request: Request,
@@ -14,38 +14,32 @@ export async function PATCH(
 
   const { id } = await context.params;
   const courseId = Number(id);
-  if (!Number.isInteger(courseId)) {
-    return NextResponse.json({ error: "Invalid course ID" }, { status: 400 });
+  const course = store.courses.find((c) => c.id === courseId);
+  if (!course) {
+    return NextResponse.json({ error: "Course not found" }, { status: 404 });
   }
 
   try {
     const body = await request.json();
-    const data: Record<string, unknown> = {};
-
-    if (body.title !== undefined) data.title = String(body.title).trim();
-    if (body.category !== undefined) data.category = String(body.category);
-    if (body.categoryLabel !== undefined) data.categoryLabel = String(body.categoryLabel);
-    if (body.mentor !== undefined) data.mentor = String(body.mentor).trim();
-    if (body.lessons !== undefined) data.lessons = String(body.lessons).trim();
-    if (body.rating !== undefined) data.rating = String(body.rating);
-    if (body.students !== undefined) data.students = String(body.students);
-    if (body.price !== undefined) data.price = Number(body.price);
-    if (body.oldPrice !== undefined) data.oldPrice = Number(body.oldPrice);
-    if (body.icon !== undefined) data.icon = String(body.icon);
-    if (body.gradient !== undefined) data.gradient = String(body.gradient);
-    if (body.isPublished !== undefined) data.isPublished = Boolean(body.isPublished);
+    if (body.title !== undefined) course.title = String(body.title).trim();
+    if (body.category !== undefined) {
+      course.category = String(body.category) as Exclude<CourseCategory, "all">;
+    }
+    if (body.categoryLabel !== undefined) course.categoryLabel = String(body.categoryLabel);
+    if (body.mentor !== undefined) course.mentor = String(body.mentor).trim();
+    if (body.lessons !== undefined) course.lessons = String(body.lessons).trim();
+    if (body.rating !== undefined) course.rating = String(body.rating);
+    if (body.students !== undefined) course.students = String(body.students);
+    if (body.price !== undefined) course.price = Number(body.price);
+    if (body.oldPrice !== undefined) course.oldPrice = Number(body.oldPrice);
+    if (body.icon !== undefined) course.icon = String(body.icon);
+    if (body.gradient !== undefined) course.gradient = String(body.gradient);
+    if (body.isPublished !== undefined) course.isPublished = Boolean(body.isPublished);
     if (Array.isArray(body.modules)) {
-      data.modules = JSON.stringify(
-        body.modules.map((m: unknown) => String(m).trim()).filter(Boolean)
-      );
+      course.modules = body.modules.map((m: unknown) => String(m).trim()).filter(Boolean);
     }
 
-    const updated = await prisma.course.update({
-      where: { id: courseId },
-      data,
-    });
-
-    return NextResponse.json({ course: mapPrismaCourse(updated) });
+    return NextResponse.json({ course });
   } catch {
     return NextResponse.json({ error: "কোর্স আপডেট করা যায়নি।" }, { status: 500 });
   }
@@ -62,14 +56,11 @@ export async function DELETE(
 
   const { id } = await context.params;
   const courseId = Number(id);
-  if (!Number.isInteger(courseId)) {
-    return NextResponse.json({ error: "Invalid course ID" }, { status: 400 });
+  const idx = store.courses.findIndex((c) => c.id === courseId);
+  if (idx === -1) {
+    return NextResponse.json({ error: "Course not found" }, { status: 404 });
   }
 
-  try {
-    await prisma.course.delete({ where: { id: courseId } });
-    return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ error: "কোর্স মুছতে সমস্যা হয়েছে।" }, { status: 500 });
-  }
+  store.courses.splice(idx, 1);
+  return NextResponse.json({ ok: true });
 }

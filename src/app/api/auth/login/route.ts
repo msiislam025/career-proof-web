@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { prisma } from "@/lib/prisma";
+import { store } from "@/lib/store";
 import { SESSION_COOKIE_NAME, signSessionToken } from "@/lib/auth";
 
 export async function POST(request: Request) {
@@ -16,11 +16,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const user = await prisma.user.findFirst({
-      where: {
-        OR: [{ email: identifier.toLowerCase() }, { phone: identifier }],
-      },
-    });
+    const normalizedEmail = identifier.toLowerCase();
+    const user = store.users.find(
+      (u) => u.email.toLowerCase() === normalizedEmail || u.phone === identifier
+    );
 
     if (!user) {
       return NextResponse.json(

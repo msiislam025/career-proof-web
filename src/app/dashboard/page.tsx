@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getSessionUser } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { store } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -29,11 +29,9 @@ export default async function StudentDashboardPage() {
     );
   }
 
-  const orders = await prisma.order.findMany({
-    where: { userId: user.id },
-    include: { items: true },
-    orderBy: { createdAt: "desc" },
-  });
+  const orders = store.orders
+    .filter((o) => o.userId === user.id)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
   const purchasedItems = orders
     .filter((o) => o.status === "COMPLETED")
